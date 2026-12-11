@@ -35,15 +35,15 @@ jobs:
         with:
           accept-android-sdk-licenses: true
           log-accepted-android-sdk-licenses: false
-          packages: |
-            platform-tools
-            platforms;android-36
-            build-tools;36.0.0
+          packages: 'platform-tools'
 
-      - name: Check Android SDK
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Verify Android SDK
         run: |
           java -version
-          sdkmanager --version
           sdkmanager --list_installed
 
       - name: Run unit tests
